@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-01T02:01:51.058Z",
+  "updatedAt": "2026-12-02T02:07:58.311Z",
   "entries": [
+    {
+      "date": "2026-12-02",
+      "repos": [
+        "alesha-pro/llm.asm",
+        "expo/exact",
+        "monid-ai/monid",
+        "oinkvm/oink",
+        "opengeos/RustGIS"
+      ]
+    },
     {
       "date": "2026-12-01",
       "repos": [
