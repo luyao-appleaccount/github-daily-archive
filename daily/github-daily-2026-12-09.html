@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日 GitHub 精选 · 2026-12-09</title>
+<style>
+  :root{
+    --bg:#f6f7f9;
+    --card:#ffffff;
+    --ink:#1a1d21;
+    --ink-2:#4a5058;
+    --ink-3:#7b838d;
+    --line:#e4e7eb;
+    --brand:#2f6fed;
+    --brand-soft:#eef3fe;
+    --amber:#b26a00;
+    --amber-soft:#fff6e6;
+    --green:#1f7a4d;
+    --green-soft:#ecf8f1;
+    --violet:#6b4fd8;
+    --violet-soft:#f1edfe;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:32px 20px 56px;
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header.hero{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:28px 32px;margin-bottom:24px;
+  }
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:700}
+  h1{margin:8px 0 6px;font-size:27px;line-height:1.35;letter-spacing:-.01em}
+  .sub{color:var(--ink-2);font-size:14px;margin:0}
+  .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    display:inline-block;padding:4px 11px;border-radius:999px;
+    font-size:12.5px;font-weight:600;background:var(--brand-soft);color:var(--brand);
+  }
+  .chip.g{background:var(--green-soft);color:var(--green)}
+  .chip.v{background:var(--violet-soft);color:var(--violet)}
+  .chip.a{background:var(--amber-soft);color:var(--amber)}
+
+  h2{
+    font-size:17px;margin:34px 0 14px;padding-left:11px;
+    border-left:4px solid var(--brand);line-height:1.3;
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:24px 26px;margin-bottom:20px;
+  }
+  .card-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:4px}
+  .idx{
+    width:26px;height:26px;border-radius:8px;background:var(--brand);color:#fff;
+    font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;
+    flex:0 0 auto;
+  }
+  .repo{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:0}
+  .repo a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--brand-soft)}
+  .repo a:hover{border-bottom-color:var(--brand)}
+  .stats{
+    display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 16px;
+    padding-bottom:14px;border-bottom:1px dashed var(--line);
+    font-size:13px;color:var(--ink-3);
+  }
+  .stats b{color:var(--ink-2);font-weight:600}
+  .tag{font-size:12px;padding:3px 9px;border-radius:6px;font-weight:600}
+  .t-agent{background:var(--violet-soft);color:var(--violet)}
+  .t-eng{background:var(--brand-soft);color:var(--brand)}
+  .t-app{background:var(--green-soft);color:var(--green)}
+  .t-algo{background:var(--amber-soft);color:var(--amber)}
+  .lead{color:var(--ink-2);margin:0 0 16px;font-size:14.5px}
+  .lead b{color:var(--ink)}
+  h3{
+    font-size:13px;margin:18px 0 8px;color:var(--ink-3);
+    letter-spacing:.05em;font-weight:700;
+  }
+  h3::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--brand);margin-right:7px;vertical-align:middle}
+  ul{margin:0;padding-left:19px}
+  li{margin:4px 0;color:var(--ink-2)}
+  li b,li strong{color:var(--ink)}
+  p{margin:8px 0;color:var(--ink-2)}
+  .callout{
+    margin-top:16px;padding:12px 15px;border-radius:10px;
+    background:var(--amber-soft);border-left:3px solid var(--amber);
+    font-size:13.5px;color:var(--ink-2);
+  }
+  .callout b{color:var(--amber)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 4px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{background:#fafbfc;color:var(--ink-3);font-size:12px;font-weight:700;letter-spacing:.04em}
+  td:first-child{white-space:nowrap;color:var(--ink-3);font-weight:600}
+  .tbl-wrap{overflow-x:auto}
+  code{background:#f1f3f5;padding:1.5px 5px;border-radius:4px;font-size:12.5px;font-family:"SF Mono",Menlo,Consolas,monospace;color:#b0407a}
+  pre{
+    background:#fafbfc;border:1px solid var(--line);border-radius:10px;
+    padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.7;
+    font-family:"SF Mono",Menlo,Consolas,monospace;color:var(--ink-2);
+  }
+  footer{
+    margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
+    text-align:center;color:var(--ink-3);font-size:12.5px;
+  }
+  .callout.blue{background:var(--brand-soft);border-left-color:var(--brand);margin-top:12px}
+  .callout.blue b{color:var(--brand)}
+  .foot-links a{color:var(--brand);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Daily GitHub Digest</div>
+  <h1>每日 GitHub 精选 · 第 40 期</h1>
+  <p class="sub">2026 年 12 月 9 日（周三） · 本期入选 <b>5</b> 个仓库 · 覆盖 <b>4</b> 个类目</p>
+  <div class="meta">
+    <span class="chip g">应用项目 ×1</span>
+    <span class="chip a">算法/模型 ×1</span>
+    <span class="chip">工程实践 ×1</span>
+    <span class="chip v">AI Agent ×2</span>
+  </div>
+</header>
+
+<h2>速览</h2>
+<div class="card">
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>#</th><th>仓库</th><th>类目</th><th>语言</th><th>Stars</th><th>近期增量</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b><a href="https://github.com/kunkundi/crossdesk" target="_blank" style="color:inherit">kunkundi/crossdesk</a></b></td><td>应用项目</td><td>C++</td><td>12.8k</td><td>周榜 +2,514 ⭐</td></tr>
+      <tr><td>2</td><td><b><a href="https://github.com/anthropics/formal-math" target="_blank" style="color:inherit">anthropics/formal-math</a></b></td><td>算法/模型</td><td>Lean</td><td>2.3k</td><td>周榜 +804 ⭐</td></tr>
+      <tr><td>3</td><td><b><a href="https://github.com/jackwener/OpenCLI" target="_blank" style="color:inherit">jackwener/OpenCLI</a></b></td><td>工程实践</td><td>JavaScript</td><td>32.8k</td><td>日榜 +575 ⭐</td></tr>
+      <tr><td>4</td><td><b><a href="https://github.com/mvanhorn/last30days-skill" target="_blank" style="color:inherit">mvanhorn/last30days-skill</a></b></td><td>AI Agent</td><td>Python</td><td>82.4k</td><td>周榜 +3,692 ⭐</td></tr>
+      <tr><td>5</td><td><b><a href="https://github.com/ruvnet/ruflo" target="_blank" style="color:inherit">ruvnet/ruflo</a></b></td><td>AI Agent</td><td>TypeScript</td><td>83.4k</td><td>日榜 +129 ⭐ / 周榜 +3,172 ⭐</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<h2>本期精选</h2>
+
+<div class="card">
+  <div class="card-head">
+    <span class="idx">1</span>
+    <h4 class="repo"><a href="https://github.com/kunkundi/crossdesk" target="_blank">kunkundi / crossdesk</a></h4>
+    <span class="tag t-app">应用项目</span>
+  </div>
+  <div class="stats"><span><b>语言</b> C++</span><span><b>Stars</b> 12.8k</span><span><b>近期</b> 周榜 +2,514 ⭐</span><span><b>协议</b> GPL-3.0</span><span><b>文档</b> 官网 crossdesk.cn、Web 客户端 web.crossdesk.cn、GitHub Releases 提供各平台安装包；README 含中/英/日/俄四语，另有用户指南与 FAQ 文档站。</span></div>
+  <p class="lead"><b>一句话简介：</b>TeamViewer 又重又要注册账号？CrossDesk 输 9 位设备号就能连，还能把十几台电脑的画面铺成一面墙一起操作，甚至开放给 AI Agent 远程操控。</p>
+  <h3>核心功能</h3>
+  <ul>
+    <li><b>全平台互联</b>：从电脑、浏览器或原生 iOS/Android 客户端控制 Windows/macOS/Linux 桌面，鸿蒙 PC 与手机客户端开发中；浏览器打开即用，无需安装。</li>
+    <li><b>DeskHub 桌面墙</b>：多设备实时预览、分组、放大操控、组播输入（一次操作投给多台）与批量文件分发，把「一个人管一堆机器」变成可视化工作台。</li>
+    <li><b>Agent / MCP 接入</b>：通过本地 MCP 服务授权 Agent 观察并操作远端电脑，带实时监控、人工随时接管、多会话、剪贴板与文件工具。</li>
+    <li><b>自建与直连</b>：基于自研 MiniRTC，支持 P2P 直连、TURN 中继、SRTP 媒体加密、局域网直连 IP、自托管部署、Windows 登录前远程与 Linux 无头运行。</li>
+  </ul>
+  <h3>技术栈</h3>
+  <p>C++ 核心 + 自研 MiniRTC 实时通信；Xmake 构建；客户端覆盖桌面/移动/Web/CLI；GPL-3.0；配 npm 包 @chunkdash/crossdesk-cli，GitHub Actions 持续构建。</p>
+  <h3>适用场景</h3>
+  <p>需要远程管理多台异构电脑的个人与小团队；想要自托管、数据不出内网的企业；希望给 AI Agent 一台可真实操作的远程桌面做自动化/运维的场景。</p>
+  <h3>推荐理由</h3>
+  <ul>
+    <li><b>把「桌面墙」做进远程桌面</b>：DeskHub 的多设备同屏 + 组播输入 + 批量分发，是同类远程工具少见的「一对多」能力，运维和教学场景尤其实用。</li>
+    <li><b>自托管 + Agent 双开源组合</b>：P2P 直连、SRTP 加密、可自建服务器保证可控性，再叠加 MCP 让 Agent 接管，正好踩中当下「给 Agent 一台电脑」的需求。</li>
+  </ul>
+  <div class="callout"><b>注意：</b>GPL-3.0 有强传染性，商业闭源集成需谨慎评估；鸿蒙客户端仍在开发中；项目虽 2023 年建库但近期才爆发式增长，快速迭代期建议锁定 Release 版本而非开发分支；MCP 授权 Agent 控机务必限制信任设备与权限。</div>
+  <div class="callout blue"><b>一句话理解：</b>把 TeamViewer 想成「一次连一台的远程遥控」；CrossDesk 除了遥控，还给你一面监控墙，能同时看管十几台电脑、一键群发操作，还能把遥控器交给 AI Agent。</div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="idx">2</span>
+    <h4 class="repo"><a href="https://github.com/anthropics/formal-math" target="_blank">anthropics / formal-math</a></h4>
+    <span class="tag t-algo">算法/模型</span>
+  </div>
+  <div class="stats"><span><b>语言</b> Lean</span><span><b>Stars</b> 2.3k</span><span><b>近期</b> 周榜 +804 ⭐</span><span><b>协议</b> Apache-2.0</span><span><b>文档</b> README 以表格列出各子项目命题与 Lean/Mathlib 版本；每个子目录是自带工具链锁定的独立 Lake 项目，含 README 与构建说明；配套 Palomar 提交模板与 CI 校验流程。</span></div>
+  <p class="lead"><b>一句话简介：</b>AI 说自己证明了数学难题，怎么验真假？这个项目把证明写成 Lean 代码交给机器逐行检查——连一个 <code>sorry</code>（跳过的证明步骤）都不许藏。</p>
+  <h3>核心功能</h3>
+  <ul>
+    <li><b>前沿命题机器校验</b>：涵盖黎曼 zeta 函数零点分布、3SUM/APSP 复杂度、反驳指数时间假设、VP≠VNP、格密码量子算法、希尔伯特空间不变子空间问题等重磅结果。</li>
+    <li><b>逐项独立复核</b>：CI 用工具链匹配的 lean4export、独立 nanoda 内核与 landrun 沙箱交叉验证；禁止在可信语句文件之外出现 <code>sorry</code>，全过才算通过。</li>
+    <li><b>标准化提交结构</b>：每个子项目遵循 Palomar 模板（Challenge.lean / Solution.lean / comparator.json / formalization.yaml），锁定 Lean 与 Mathlib 版本，可复现构建。</li>
+    <li><b>增量 CI 与人工兜底</b>：PR 只校验改动的子项目并复用上次构建缓存；特殊项目可设 MANUAL_ONLY 由人工触发，全量校验走 workflow_dispatch。</li>
+  </ul>
+  <h3>技术栈</h3>
+  <p>Lean 4 + Mathlib；Lake 构建与 lean-toolchain 版本锁定；GitHub Actions CI；独立 nanoda 内核 + landrun 沙箱 + Palomar comparator 复核；Apache-2.0。</p>
+  <h3>适用场景</h3>
+  <p>关注 AI 能否做严肃数学研究的研究者；想学习形式化验证与 Lean 工程实践的人；需要可复现、可机器检查的数学证明审稿/教学场景。</p>
+  <h3>推荐理由</h3>
+  <ul>
+    <li><b>给「AI 证明数学」提供了可信标尺</b>：不是发一篇论文自说自话，而是把证明交给独立内核逐行验、沙箱复核，正好回应了「AI 数学成果怎么验真」的核心质疑。</li>
+    <li><b>顶级机构背书的高质量范本</b>：Anthropic 出品、命题均为近年顶会/arXiv 前沿结果，是学习 Lean 形式化与 AI+数学结合的一手资料。</li>
+  </ul>
+  <div class="callout"><b>注意：</b>这是形式化手稿/证明合集，不是可直接调用的通用算法库，工程开发者难以直接复用代码；部分子项目（如 lattices/）暂未提交 Palomar、仅手动校验；证明依赖特定 Lean/Mathlib 版本，环境重建门槛较高；2297 星但受众窄，属「信号强、场景专」的精选。</div>
+  <div class="callout blue"><b>一句话理解：</b>普通论文像一篇作文，老师说「看着挺对」；这个项目像把作文改成程序交给阅卷机器逐行跑——藏一个没证的空步骤（<code>sorry</code>）都会被当场抓出来。</div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="idx">3</span>
+    <h4 class="repo"><a href="https://github.com/jackwener/OpenCLI" target="_blank">jackwener / OpenCLI</a></h4>
+    <span class="tag t-eng">工程实践</span>
+  </div>
+  <div class="stats"><span><b>语言</b> JavaScript</span><span><b>Stars</b> 32.8k</span><span><b>近期</b> 日榜 +575 ⭐</span><span><b>协议</b> Apache-2.0</span><span><b>文档</b> 官网 opencli.info 含对比页、用例与 llms.txt；README 有中文版与 agent-browser 迁移指南；npm 包 @jackwener/opencli、Chrome Web Store 扩展、内置 170+ 站点适配器清单。</span></div>
+  <p class="lead"><b>一句话简介：</b>让 Agent 操作网页，要么导出 cookie 走无头浏览器，要么塞进一堆大模型 token。OpenCLI 直接借用你登录好的 Chrome——不动 cookie，也不花钱调模型。</p>
+  <h3>核心功能</h3>
+  <ul>
+    <li><b>一座接口通吃三种自动化</b>：内置适配器直连 B站/知乎/小红书/Reddit/X 等站点；让 Agent 用 opencli browser 原语操作任意页面；或写新适配器并自带校验工具。</li>
+    <li><b>借壳已登录浏览器</b>：通过本地扩展复用你真实登录态的 Chrome，零 cookie 导出、零内置 LLM token 开销；命令默认输出 JSON，失败带错误码与修复提示，日志走 stderr。</li>
+    <li><b>对 Agent 友好的命令契约</b>：产出统一的 <code>{ok, data}</code> / <code>{ok, error}</code> 结构，跟随模式用 JSON Lines，天然适配 Claude Code、Cursor 等 Agent 调用与自动化编排。</li>
+    <li><b>成熟的生态位</b>：定位 agent-browser 替代品，提供对比页、迁移指南、llms.txt 与适配器作者技能包，npm 一键安装。</li>
+  </ul>
+  <h3>技术栈</h3>
+  <p>JavaScript/Node.js + Chrome 扩展；npm 分发（@jackwener/opencli）；内置 170+ 站点适配器；JSON/JSON Lines 输出契约；Apache-2.0。</p>
+  <h3>适用场景</h3>
+  <p>需要让 AI Agent 稳定操作真实网站（尤其需登录态）的开发者；不想支付大模型视觉/推理 token 的批量自动化；想为某个站点快速写结构化抓取/操作适配器的团队。</p>
+  <h3>推荐理由</h3>
+  <ul>
+    <li><b>用「借登录态」绕开两大痛点</b>：零 cookie 导出降低封号与安全风险，零内置大模型调用把成本压到近乎为零，是 browser-use 之外的一条务实路线。</li>
+    <li><b>从工具到生态的完成度高</b>：170+ 适配器、JSON 契约、对比页/迁移指南/llms.txt 齐备，对 Agent 集成与二次开发都很友好。</li>
+  </ul>
+  <div class="callout"><b>注意：</b>依赖本机安装 Chrome 与配套扩展，运维有前置成本；内置适配器覆盖的站点毕竟有限，长尾站点要自己写；借真实登录态操作需遵守目标网站服务条款，高频自动化仍有账号风控风险；star 增长极快但建库仅 9 个月，注意版本迭代。</div>
+  <div class="callout blue"><b>一句话理解：</b>别的网页自动化像自己重新开一台没有登录的浏览器、还得请大模型边看边点；OpenCLI 像直接借用你已经登录好的浏览器窗口，脚本地点哪就点哪，不花钱也不折腾 cookie。</div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="idx">4</span>
+    <h4 class="repo"><a href="https://github.com/mvanhorn/last30days-skill" target="_blank">mvanhorn / last30days-skill</a></h4>
+    <span class="tag t-agent">AI Agent</span>
+  </div>
+  <div class="stats"><span><b>语言</b> Python</span><span><b>Stars</b> 82.4k</span><span><b>近期</b> 周榜 +3,692 ⭐</span><span><b>协议</b> MIT</span><span><b>文档</b> README 有 12 种语言（含简体中文）；运行时规范在 skills/last30days/SKILL.md；配置与信源要求见 CONFIGURATION.md；提供 validate CI、preflight 预检脚本与多宿主安装指南。</span></div>
+  <p class="lead"><b>一句话简介：</b>想知道某个话题最近到底火不火？它不看你写了什么，而看几十万人用点赞、观看和真金白银投了什么票——把全网信号汇成一份带热度标签的简报。</p>
+  <h3>核心功能</h3>
+  <ul>
+    <li><b>按真实互动打分</b>：Reddit 赞数、X 点赞、YouTube 字幕、TikTok 互动、Polymarket 真金白银赔率多源并行搜索，按人们真实投入的注意力与金钱评分，而非编辑主观筛选。</li>
+    <li><b>AI 裁判综合成简报</b>：各平台是各自为政的围墙花园，技能带上你自己的密钥与浏览器会话，把它们一次性搜齐、交叉打分，再让 Agent 裁判归纳成一份可读简报。</li>
+    <li><b>覆盖广且可扩展</b>：默认 Reddit/HN/Polymarket/GitHub 开箱即用，设置向导 30 秒解锁 X/YouTube/TikTok/arXiv/Techmeme，另有掘金、V2EX、dev.to、Trustpilot 等可选信源。</li>
+    <li><b>发现「爆发前」的话题</b>：discovery 模式扫各板块热门与 X 动态，过滤垃圾后给出 5–10 个按增长速率排序的话题，每条带跨源数据与可直接跟进的命令。</li>
+  </ul>
+  <h3>技术栈</h3>
+  <p>Python 运行时 + SKILL.md 技能规范；Agent Skills 生态（Claude Code/Codex/Cursor/Copilot/Gemini CLI 等 50+ 宿主）；多源 API 与浏览器会话；MIT；GitHub Actions validate 校验。</p>
+  <h3>适用场景</h3>
+  <p>想捕捉行业热点苗头的产品/投研/内容创作者；需要跨社交平台做舆情与口碑调研的团队；希望给自己的 Agent 装一个「搜真实人群信号」技能的开发者。</p>
+  <h3>推荐理由</h3>
+  <ul>
+    <li><b>换个搜索坐标系</b>：从「谁写得漂亮」切到「谁真的在用钱和注意力投票」，Polymarket 赔率这类信号是传统搜索根本拿不到的，视角独树一帜。</li>
+    <li><b>一份技能打通围墙花园</b>：把十几个互相隔离的平台用一个 Agent 技能串起来并行搜、交叉评分，零配置起步，工程完成度与实用性都高。</li>
+  </ul>
+  <div class="callout"><b>注意：</b>本质是 Agent 技能包而非独立应用，需宿主（Claude Code 等）才能跑；许多信源要自带 API 密钥或浏览器登录态，可用范围取决于凭据与显式 opt-in；star 数极高但属现象级爆红项目，长期维护与数据准确性需观察；搜索结果受平台风控与接口变动影响。</div>
+  <div class="callout blue"><b>一句话理解：</b>普通搜索像问编辑「最近什么值得看」；last30days 像站在广场上看几十万人用点赞和钱包投票——谁真的在关注、谁在下注，一眼看清，再让助理写成一份简报。</div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <span class="idx">5</span>
+    <h4 class="repo"><a href="https://github.com/ruvnet/ruflo" target="_blank">ruvnet / ruflo</a></h4>
+    <span class="tag t-agent">AI Agent</span>
+  </div>
+  <div class="stats"><span><b>语言</b> TypeScript</span><span><b>Stars</b> 83.4k</span><span><b>近期</b> 日榜 +129 ⭐ / 周榜 +3,172 ⭐</span><span><b>协议</b> MIT</span><span><b>文档</b> 文档站 cognitum.one 含交互 Demo；README 534 行附大量指南（MetaHarness/Mission Control/Phone connector 等）；npm 包 ruflo，支持一行安装与交互式向导，插件体系各有独立 README。</span></div>
+  <p class="lead"><b>一句话简介：</b>模型负责写，框架负责给它工具、记忆、循环和队伍。Ruflo 就是那层「harness」——一句话就能拉起一支 Agent 团队去审代码、写测试。</p>
+  <h3>核心功能</h3>
+  <ul>
+    <li><b>Agent = 模型 + 框架</b>：定位是 Claude Code/Codex 外的执行层：加 100+ 专职 Agent（编码/测试/安全/文档/架构）、协调 swarm、自学习记忆与跨机联邦通信，让 Agent 从「能跑」到「会协作」。</li>
+    <li><b>群体协作与持久记忆</b>：支持层次/网格/自适应拓扑与共识机制；HNSW 索引 AgentDB 向量记忆（官方实测 N=20k 约快 1.9 倍、recall@10≈0.99），跨会话存取。</li>
+    <li><b>Mission Control 可视化</b>：本地控制台看概览、swarm 视图与任务，支持手机连接器、实时监控、人工接管、审计快照与 <code>ruflo eject</code> 导出独立工具包。</li>
+    <li><b>企业级安全护栏</b>：AIDefence、输入校验、CVE 修复、路径穿越防护与零信任联邦；MetaHarness 能给 Agent 配置打分（1–100）、扫工具配置隐患、追踪改动回归。</li>
+  </ul>
+  <h3>技术栈</h3>
+  <p>TypeScript + Node.js；npm 分发（ruflo）；MCP Server 接入 Claude Code/Codex；插件体系（swarm/agentdb/rag-memory/intelligence/security-audit 等）；HNSW 向量检索；MIT。</p>
+  <h3>适用场景</h3>
+  <p>想让多个编码 Agent 分工协作的团队；需要给 Agent 加持久记忆、任务编排与审计能力的重度用户；关注 Agent 安全配置与企业级护栏的场景。</p>
+  <h3>推荐理由</h3>
+  <ul>
+    <li><b>把「单兵 Agent」升级成「成建制团队」</b>：swarm 拓扑 + 持久记忆 + 联邦通信 + Mission Control，覆盖多 Agent 协作的完整链路，视野比单纯提示词工程大一个量级。</li>
+    <li><b>自带审计与安全护栏</b>：MetaHarness 打分、配置扫描、回归追踪与零信任联邦，是把 Agent 用在严肃工程场景时少见的「先审计再上线」思路。</li>
+  </ul>
+  <div class="callout"><b>注意：</b>框架重、概念多（swarm/harness/插件/联邦），上手曲线陡，官方也强调需按审计与文档逐步配置；一行安装脚本仅 POSIX shell，Windows 需另follow；星数与下载量增长极快且带较强商业化（ruOS 桌面/云），评估时留意社区数据安全与长期开源承诺；性能数字来自自测，务必自行 benchmark。</div>
+  <div class="callout blue"><b>一句话理解：</b>单个 AI 编码助手像一个程序员；Ruflo 像给这支队伍配了项目经理（swarm 编排）、共享记忆本（向量库）、监控大屏（Mission Control）和安全员（护栏），让一群 Agent 分工把活干完。</div>
+</div>
+
+<h2>附录：本期说明</h2>
+<div class="card">
+  <h3>数据来源与筛选口径</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>维度</th><th>标准</th></tr></thead>
+    <tbody>
+      <tr><td>时间活性</td><td>最近 30 天内有提交，非归档仓库</td></tr>
+      <tr><td>热度门槛</td><td>周榜增量 ≥ 300 ⭐ 或日榜增量 ≥ 80 ⭐</td></tr>
+      <tr><td>存量门槛</td><td>总 stars ≥ 1,000</td></tr>
+      <tr><td>仓库资质</td><td>非 fork、非 awesome / 资源聚合列表、非纯教程大纲、非空壳；License 明确且有 README 正文</td></tr>
+      <tr><td>质量信号</td><td>有 CI / 测试 / 文档站 / 正式 release 者优先</td></tr>
+      <tr><td>类目配额</td><td>每期 2–5 个，至少覆盖 2 个类目，单类目 ≤ 2 个</td></tr>
+      <tr><td>去重基线</td><td><code>archive/index.json</code> 中记录的历史仓库</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>本期取舍说明</h3>
+  <ul>
+    <li>网络形态：GitHub HTTPS 证书链正常，curl 直抓 Trending 日榜 21 条 / 周榜 15 条顺利，gh 令牌（core 5,000/h、search 30/min）取数与 License / 活性 / fork 核验全程顺畅。open.feishu.cn 探测仍返回 000（TLS 拦截形态），飞书推送按规则处理、绝不降级证书校验。</li>
+    <li>取数说明：本期 4 个来自 Trending 榜单实测增量（crossdesk 周榜 +2,514、formal-math 周榜 +804、OpenCLI 日榜 +575、ruflo 日榜 +129 / 周榜 +3,172），1 个来自 Search API 补池（last30days，周榜 +3,692）；所有仓库均核验最近 30 天内有提交、总 star ≥1000。</li>
+    <li>类目配置：应用 1 / 算法 1 / 工程 1 / Agent 2，覆盖四个类目、单类目不超 2 个。本期主线是「远程桌面 + 机器可校验的数学 + Agent 基础设施」——从可视化远程协作到让 AI 证明可逐行验真，再到给 Agent 装搜索技能与编排框架。</li>
+    <li>全部入选均已核验：非 fork、明确 License（GPL-3.0 / Apache-2.0 / MIT）、README 正文完整、最近 30 天内有提交、总 star ≥1000，且与 archive/index.json 历史仓库零重复。上期因口径排除的 crossdesk / formal-math / last30days / Decepticon 中，前三者本期按同一规则重新评估为合格候选纳入；Decepticon 因用途敏感继续排除。</li>
+  </ul>
+  <h3>本期按规则排除的候选</h3>
+  <ul>
+    <li>用途敏感 / 安全攻防工具排除：BitterSecurity/Decepticon（自主红队 Agent）、Ebony-Vinyl/dsh-our-free-model（免密钥套用前沿模型，合规灰区）、valentderah/totk-pc-recomp 一类版权灰区项目。</li>
+    <li>License 缺失或 NOASSERTION 排除：Infisical/infisical、superdesigndev/treg；awesome / 资源聚合 / 纯教程大纲排除：VoltAgent/awesome-design-md、WenyuChiou/awesome-agentic-ai-zh、rohitg00/ai-engineering-from-scratch。</li>
+    <li>已推送 / 同构家族避让：chrome-devtools-mcp、thesysdev/openui、magnitudedev/magnitude、unslothai/unsloth、jundot/omlx、andrewyng/openworker、jesdga95/basalt、ifixai-ai/iFixAi、erkamyaman/rust-anything、openai/codex-security 等往期已推或高频同构账号批量项目。</li>
+    <li>活性不足 / 已归档 / 热门回潮：RinDig/icm-architect（10-24 后无提交，超 30 天）、p-e-w/heretic（已归档）、bitcoin/bitcoin、stablyai/orca、zhouxiaoka/autoclip；合格但配额让位：trailhq/Trail-Code、lidge-jun/opencodex、herdrdev/herdr、DietrichGebert/ponytail。</li>
+  </ul>
+</div>
+
+<footer>
+  由 WorkBuddy 每日 GitHub 精选任务自动生成 · 数据截至 2026-12-09<br>
+  <span class="foot-links">归档仓库：<a href="https://github.com/luyao-appleaccount/github-daily-archive" target="_blank">github.com/luyao-appleaccount/github-daily-archive</a></span>
+</footer>
+
+</div>
+</body>
+</html>
