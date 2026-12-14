@@ -192,7 +192,7 @@ TypeScript / Node.js 22+；Markdown + JSONL + Git；MCP（19 工具）；CLI / R
 - 取数说明：Trending 日榜 12 条、周榜 19 条；llmfit（日榜 +202）与 LibreDesk（日榜 +134）来自榜单实测增量，ACE Music、rustyfiles、Clara 来自 Search API 补池，按「总 star ÷ 建库日历天数 × 7」估算并明确标注「周估」。
 - 类目配置：应用 2 / 算法模型 1 / 工程 1 / Agent 1，覆盖四个类目且单类目不超过 2 个。本期主线是「本地 AI 的最后一公里」——先选模型、再生成音乐、改善桌面工作流，最后让人类与多个编码 Agent 在同一条看板流水线上安全协作。
 - 全部入选均核验：总 stars ≥1000、最近 30 天内有提交、非 fork、License 明确、README 正文完整，并与 archive/index.json 历史 209 个仓库零重复；五个项目均有正式 Release 或持续发版，CI 活跃。
-- 数据质量提醒：ACE Music 建库仅 3 天、rustyfiles 37 天，热度信号强但长期维护与兼容性仍需观察；Reef 官方已披露架构重构期部分示例可能失败，均在卡片注意事项中明确提示。
+- 数据质量提醒：ACE Music 建库仅 3 天、rustyfiles 37 天、Clara 18 天，热度信号强但长期维护与兼容性仍需观察；三者均已在卡片注意事项中明确早期项目风险与使用门槛。
 
 **本期按规则排除的候选**
 
