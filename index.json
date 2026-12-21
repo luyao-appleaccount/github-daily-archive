@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-20T02:09:24.383Z",
+  "updatedAt": "2026-12-21T02:10:55.173Z",
   "entries": [
+    {
+      "date": "2026-12-21",
+      "repos": [
+        "1jehuang/jcode",
+        "rokartur/rscode",
+        "opendataloader-project/opendataloader-pdf",
+        "margbug01/MyDouyin",
+        "gogoymh/ontology-anything"
+      ]
+    },
     {
       "date": "2026-12-20",
       "repos": [
